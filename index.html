@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLYPLASTICS – Result</title>
+<style>
+  :root {
+    --blue-900: #0a1628;
+    --blue-800: #0d2045;
+    --blue-700: #0e3266;
+    --blue-600: #1a4fa0;
+    --blue-500: #2563eb;
+    --blue-400: #3b82f6;
+    --blue-300: #93c5fd;
+    --blue-100: #dbeafe;
+    --white: #ffffff;
+    --gray-50: #f8faff;
+    --gray-100: #eef2ff;
+    --gray-300: #cbd5e1;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gold: #f59e0b;
+    --silver: #94a3b8;
+    --bronze: #cd7c3a;
+    --green: #10b981;
+    --red: #ef4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Franklin Gothic Demi', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background: var(--blue-900);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ─── LOGIN SCREEN ─── */
+  #loginScreen {
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 30% 20%, #1a4fa0 0%, #0a1628 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232563eb' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    position: relative;
+  }
+
+  .login-card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    animation: slideUp 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .brand-logo {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .brand-logo .icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-300));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .brand-logo .text h1 {
+    font-family: 'Franklin Gothic Demi', sans-serif;
+    font-size: 20px; font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .brand-logo .text p {
+    font-size: 12px; color: var(--blue-300);
+    font-weight: 400; margin-top: 2px;
+  }
+
+  .login-tabs {
+    display: flex; background: rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 4px;
+    margin-bottom: 28px;
+  }
+  .tab-btn {
+    flex: 1; padding: 10px;
+    border: none; background: transparent;
+    color: var(--gray-300); font-family: 'Franklin Gothic Demi', sans-serif;
+    font-size: 14px; font-weight: 500;
+    border-radius: 9px; cursor: pointer; transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--blue-600);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+  }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 13px; font-weight: 500;
+    color: var(--blue-300); margin-bottom: 7px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .form-group input {
+    width: 100%; padding: 13px 16px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; color: var(--white);
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 15px;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .btn-primary {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+    color: var(--white); border: none;
+    border-radius: 12px; font-family: 'Franklin Gothic Demi', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+    margin-top: 8px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(37,99,235,0.5);
+  }
+
+  .error-msg {
+    background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3);
+    color: #fca5a5; padding: 10px 14px;
+    border-radius: 10px; font-size: 13px;
+    margin-top: 12px; display: none;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; position: sticky; top: 0; z-index: 100;
+  }
+  .topbar .brand { display: flex; align-items: center; gap: 10px; }
+  .topbar .brand .icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-300));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .topbar .brand h2 {
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 17px; font-weight: 800;
+  }
+  .topbar .user-info {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .badge-role {
+    background: rgba(37,99,235,0.25); border: 1px solid rgba(59,130,246,0.4);
+    color: var(--blue-300); padding: 4px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .btn-logout {
+    padding: 7px 16px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--gray-300); border-radius: 8px;
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 13px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-logout:hover { background: rgba(239,68,68,0.15); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+
+  /* ─── MAIN CONTENT ─── */
+  .main-content { flex: 1; padding: 32px; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 26px; font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .section-sub { color: var(--gray-500); font-size: 14px; margin-bottom: 28px; }
+
+  /* ─── STAT CARDS ─── */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; margin-bottom: 32px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 22px 24px;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(59,130,246,0.3); }
+  .stat-card .label { font-size: 12px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+  .stat-card .value { font-family: 'Franklin Gothic Demi', sans-serif; font-size: 32px; font-weight: 800; color: var(--blue-300); }
+  .stat-card .sub { font-size: 12px; color: var(--gray-500); margin-top: 4px; }
+
+  /* ─── PANELS ─── */
+  .panel {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 28px;
+    margin-bottom: 28px;
+  }
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .panel-header h3 {
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 18px; font-weight: 700;
+  }
+
+  /* ─── IMPORT SECTION ─── */
+  .import-zone {
+    border: 2px dashed rgba(59,130,246,0.3);
+    border-radius: 16px; padding: 40px 24px;
+    text-align: center; cursor: pointer;
+    transition: all 0.2s; margin-bottom: 20px;
+    background: rgba(37,99,235,0.03);
+  }
+  .import-zone:hover { border-color: var(--blue-400); background: rgba(37,99,235,0.06); }
+  .import-zone .icon { font-size: 36px; margin-bottom: 12px; }
+  .import-zone p { color: var(--gray-500); font-size: 14px; }
+  .import-zone p span { color: var(--blue-400); font-weight: 500; }
+  #fileInput { display: none; }
+
+  .btn-secondary {
+    padding: 10px 20px;
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(59,130,246,0.35);
+    color: var(--blue-300); border-radius: 10px;
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(37,99,235,0.25); }
+
+  .btn-success {
+    padding: 10px 20px;
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.35);
+    color: #6ee7b7; border-radius: 10px;
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-success:hover { background: rgba(16,185,129,0.25); }
+
+  /* ─── TABLE ─── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  th {
+    text-align: left; padding: 12px 16px;
+    font-size: 12px; font-weight: 600;
+    color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.07em;
+  }
+  td { padding: 13px 16px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+  .grade-badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 20px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase;
+  }
+  .grade-A { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .grade-B { background: rgba(59,130,246,0.2); color: var(--blue-300); }
+  .grade-C { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .grade-D { background: rgba(239,68,68,0.2); color: #fca5a5; }
+  .grade-F { background: rgba(239,68,68,0.3); color: #f87171; }
+
+  /* ─── SEARCH / FILTER ─── */
+  .filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 10px 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; color: var(--white);
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--blue-400); }
+  .search-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  /* ─── 3D LEADERBOARD ─── */
+  .leaderboard-3d {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 20px; margin: 32px 0; perspective: 800px;
+  }
+  .podium-item {
+    display: flex; flex-direction: column; align-items: center;
+    cursor: default;
+  }
+  .podium-avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 22px; font-weight: 800;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    animation: float 3s ease-in-out infinite;
+  }
+  .podium-avatar.gold   { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1a1a00; animation-delay: 0s; }
+  .podium-avatar.silver { background: linear-gradient(135deg, #94a3b8, #cbd5e1); color: #1a1a1a; animation-delay: 0.4s; }
+  .podium-avatar.bronze { background: linear-gradient(135deg, #cd7c3a, #e0965e); color: #1a0a00; animation-delay: 0.8s; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .podium-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; text-align: center; }
+  .podium-score { font-size: 12px; color: var(--gray-500); margin-bottom: 10px; }
+
+  .podium-block {
+    border-radius: 12px 12px 0 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800;
+    transform-style: preserve-3d;
+    position: relative;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  }
+  .podium-block.gold   { width: 110px; height: 160px; background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%); color: #fff8e1; }
+  .podium-block.silver { width: 100px; height: 120px; background: linear-gradient(180deg, #94a3b8 0%, #475569 100%); color: #f1f5f9; }
+  .podium-block.bronze { width: 100px; height: 90px;  background: linear-gradient(180deg, #cd7c3a 0%, #78350f 100%); color: #fef3c7; }
+
+  .podium-block::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 40%;
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .podium-rank-icon { font-size: 32px; }
+
+  /* ─── EMPLOYEE RESULT CARD ─── */
+  .result-hero {
+    background: linear-gradient(135deg, var(--blue-800), var(--blue-700));
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 24px; padding: 36px;
+    margin-bottom: 24px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .result-hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .result-hero .emp-name {
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 28px; font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .result-hero .emp-meta { color: var(--blue-300); font-size: 14px; margin-bottom: 24px; }
+  .result-scores {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+  }
+  .score-circle {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .score-val {
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 48px; font-weight: 800;
+    line-height: 1; color: var(--white);
+  }
+  .score-label { font-size: 12px; color: var(--blue-300); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .big-grade {
+    font-family: 'Franklin Gothic Demi', sans-serif; font-size: 80px; font-weight: 800;
+    line-height: 1;
+  }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state {
+    text-align: center; padding: 60px 24px; color: var(--gray-500);
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state p { font-size: 15px; }
+
+  /* ─── NOTIFICATION ─── */
+  .notif {
+    position: fixed; bottom: 24px; right: 24px;
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.35);
+    color: #6ee7b7; padding: 14px 20px;
+    border-radius: 12px; font-size: 14px; font-weight: 500;
+    z-index: 9999; opacity: 0; transform: translateY(10px);
+    transition: all 0.3s; pointer-events: none;
+  }
+  .notif.show { opacity: 1; transform: translateY(0); }
+  .notif.error { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.3); color: #fca5a5; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .main-content { padding: 16px; }
+    .topbar { padding: 0 16px; }
+    .login-card { padding: 32px 24px; }
+    .leaderboard-3d { gap: 10px; }
+    .podium-block.gold   { width: 85px; height: 130px; }
+    .podium-block.silver { width: 78px; height: 95px; }
+    .podium-block.bronze { width: 78px; height: 70px; }
+    .podium-avatar { width: 50px; height: 50px; font-size: 18px; }
+    .score-val { font-size: 36px; }
+    .big-grade { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════ -->
+<div id="loginScreen" class="screen active">
+  <div class="login-card">
+    <div class="brand-logo">
+      <div class="icon">🏭</div>
+      <div class="text">
+        <h1>POLYPLASTICS</h1>
+        <p>Employee Result</p>
+      </div>
+    </div>
+
+    <div class="login-tabs">
+      <button class="tab-btn active" onclick="switchTab('admin')">Admin Login</button>
+      <button class="tab-btn" onclick="switchTab('employee')">Employee Login</button>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="adminLoginForm">
+      <div class="form-group">
+        <label>Admin Username</label>
+        <input type="text" id="adminUser" placeholder="Enter admin username" />
+      </div>
+      <div class="form-group">
+        <label>Admin Password</label>
+        <input type="password" id="adminPass" placeholder="Enter password" />
+      </div>
+      <button class="btn-primary" onclick="adminLogin()">🔐 Login as Admin</button>
+    </div>
+
+    <!-- Employee Login -->
+    <div id="employeeLoginForm" style="display:none">
+      <div class="form-group">
+        <label>Employee Code</label>
+        <input type="text" id="empCode" placeholder="e.g. EMP-0042" />
+      </div>
+      <button class="btn-primary" onclick="employeeLogin()">🔍 View My Result</button>
+    </div>
+
+    <div class="error-msg" id="loginError">Invalid credentials. Please try again.</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     ADMIN SCREEN
+═══════════════════════════════════════════ -->
+<div id="adminScreen" class="screen">
+  <nav class="topbar">
+    <div class="brand">
+      <div class="icon">🏭</div>
+      <h2>POLYPLASTICS</h2>
+    </div>
+    <div class="user-info">
+      <span class="badge-role">Admin</span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="section-title">Admin Dashboard</div>
+    <div class="section-sub">Manage and import employee results — up to 600 records</div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Total Records</div>
+        <div class="value" id="statTotal">0</div>
+        <div class="sub">of 600 max</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Avg Score</div>
+        <div class="value" id="statAvg">—</div>
+        <div class="sub">across all employees</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Top Grade</div>
+        <div class="value" id="statTop" style="font-size:24px">—</div>
+        <div class="sub">highest achiever</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Branches</div>
+        <div class="value" id="statBranches">0</div>
+        <div class="sub">active</div>
+      </div>
+    </div>
+
+    <!-- Import Panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3>📥 Import Employee Data</h3>
+        <button class="btn-secondary" onclick="downloadTemplate()">⬇ Download CSV Template</button>
+      </div>
+
+      <div class="import-zone" onclick="document.getElementById('fileInput').click()">
+        <div class="icon">📂</div>
+        <p><span>Click to upload</span> or drag & drop your CSV file</p>
+        <p style="margin-top:6px; font-size:12px">Columns: EmployeeName, EmployeeCode, BranchCode, CommonAssessment, DepartmentSpecific, Grade</p>
+        <p style="margin-top:4px; font-size:11px; color:#475569">Max 600 rows</p>
+      </div>
+      <input type="file" id="fileInput" accept=".csv" onchange="handleCSV(event)" />
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="loadSampleData()">📋 Load Sample Data</button>
+        <button class="btn-success" onclick="saveData()" id="saveBtn" style="display:none">💾 Save & Publish</button>
+        <button class="btn-secondary" onclick="clearAllData()" id="clearBtn" style="display:none">🗑 Clear All Data</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3>📋 Employee Records</h3>
+        <span id="recordCount" style="color:var(--gray-500); font-size:13px">0 records</span>
+      </div>
+      <div class="filters">
+        <input class="search-input" type="text" id="adminSearch" placeholder="🔍 Search by name, code or branch…" oninput="renderAdminTable()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Employee Name</th>
+              <th>Emp Code</th>
+              <th>Branch</th>
+              <th>Common Assessment</th>
+              <th>Dept Specific</th>
+              <th>Avg %</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr><td colspan="8"><div class="empty-state"><div class="icon">📊</div><p>No data imported yet. Upload a CSV or load sample data.</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3D Leaderboard -->
+    <div class="panel">
+      <div class="panel-header"><h3>🏆 3D Leaderboard — Top Performers</h3></div>
+      <div class="leaderboard-3d" id="leaderboard3d">
+        <div class="empty-state"><div class="icon">🏆</div><p>Import data to see the leaderboard.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     EMPLOYEE SCREEN
+═══════════════════════════════════════════ -->
+<div id="employeeScreen" class="screen">
+  <nav class="topbar">
+    <div class="brand">
+      <div class="icon">🏭</div>
+      <h2>POLYPLASTICS</h2>
+    </div>
+    <div class="user-info">
+      <span class="badge-role">Employee</span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div id="empResultContent">
+      <!-- filled dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- Notification -->
+<div class="notif" id="notif"></div>
+
+
+<script>
+// ══════════════════════════════════════════
+// CONFIG — Change admin credentials here
+// ══════════════════════════════════════════
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "poly@213";
+
+let allData = [];   // master records array
+let importedData = []; // pending import
+
+// ── LOAD SAVED DATA ──
+function loadStoredData() {
+  try {
+    const raw = localStorage.getItem('polyplastics_data');
+    if (raw) allData = JSON.parse(raw);
+  } catch(e) { allData = []; }
+}
+loadStoredData();
+
+// ── TABS ──
+function switchTab(type) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('adminLoginForm').style.display = type === 'admin' ? 'block' : 'none';
+  document.getElementById('employeeLoginForm').style.display = type === 'employee' ? 'block' : 'none';
+  document.getElementById('loginError').style.display = 'none';
+}
+
+// ── ADMIN LOGIN ──
+function adminLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value.trim();
+  const err = document.getElementById('loginError');
+  if (u === ADMIN_USERNAME && p === ADMIN_PASSWORD) {
+    showScreen('adminScreen');
+    updateStats();
+    renderAdminTable();
+    renderLeaderboard();
+  } else {
+    err.style.display = 'block';
+    err.textContent = 'Invalid admin credentials.';
+  }
+}
+
+// ── EMPLOYEE LOGIN ──
+function employeeLogin() {
+  let code = document.getElementById('empCode').value.trim().toUpperCase();
+  const err = document.getElementById('loginError');
+
+  if (!code) {
+    err.style.display = 'block';
+    err.textContent = 'Please enter your Employee Code.';
+    return;
+  }
+
+  // Allow either "EMP-0001" or "0001" input.
+  code = code.replace(/^EMP-?/i, '');
+
+  const record = allData.find(r => {
+    const normalized = (r.EmployeeCode || '').toUpperCase().replace(/^EMP-?/, '');
+    return normalized === code;
+  });
+
+  if (record) {
+    err.style.display = 'none';
+    showScreen('employeeScreen');
+    renderEmployeeResult(record);
+  } else {
+    err.style.display = 'block';
+    err.textContent = 'No record found. Please check your Employee Code.';
+  }
+}
+
+function logout() {
+  showScreen('loginScreen');
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+  document.getElementById('empCode').value = '';
+  document.getElementById('loginError').style.display = 'none';
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// CSV HANDLING
+// ══════════════════════════════════════════
+function handleCSV(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const text = e.target.result;
+    const parsed = parseCSV(text);
+    if (parsed.length === 0) { notify('CSV file is empty or invalid.', true); return; }
+    if (parsed.length > 600) { notify('Max 600 records allowed. File has ' + parsed.length + ' rows.', true); return; }
+    importedData = parsed;
+    allData = parsed;
+    document.getElementById('saveBtn').style.display = 'inline-block';
+    document.getElementById('clearBtn').style.display = 'inline-block';
+    updateStats();
+    renderAdminTable();
+    renderLeaderboard();
+    notify(`✅ ${parsed.length} records imported successfully!`);
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n').filter(l => l.trim());
+  if (lines.length < 2) return [];
+  const headers = lines[0].split(',').map(h => h.trim().replace(/"/g,''));
+  const result = [];
+  for (let i = 1; i < lines.length; i++) {
+    const vals = lines[i].split(',').map(v => v.trim().replace(/"/g,''));
+    if (vals.length < 2) continue;
+    const obj = {};
+    headers.forEach((h, idx) => obj[h] = vals[idx] || '');
+    // Ensure required fields
+    if (!obj.EmployeeCode) obj.EmployeeCode = 'EMP-' + String(i).padStart(4,'0');
+    if (!obj.BranchCode) obj.BranchCode = 'BR-HQ';
+    if (!obj.CommonAssessment) obj.CommonAssessment = '0';
+    if (!obj.DepartmentSpecific) obj.DepartmentSpecific = '0';
+    obj.CommonAssessment = parseFloat(obj.CommonAssessment) || 0;
+    obj.DepartmentSpecific = parseFloat(obj.DepartmentSpecific) || 0;
+    obj.Percentage = Math.round((obj.CommonAssessment + obj.DepartmentSpecific) / 2);
+    if (!obj.Grade) obj.Grade = calcGrade(obj.Percentage);
+    result.push(obj);
+  }
+  return result;
+}
+
+function calcGrade(pct) {
+  if (pct >= 90) return 'A';
+  if (pct >= 75) return 'B';
+  if (pct >= 60) return 'C';
+  if (pct >= 45) return 'D';
+  return 'F';
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('polyplastics_data', JSON.stringify(allData));
+    notify('✅ Data saved and published!');
+  } catch(e) { notify('Save failed — storage full.', true); }
+}
+
+function clearAllData() {
+  if (!confirm('Clear ALL employee data? This cannot be undone.')) return;
+  allData = [];
+  importedData = [];
+  localStorage.removeItem('polyplastics_data');
+  document.getElementById('saveBtn').style.display = 'none';
+  document.getElementById('clearBtn').style.display = 'none';
+  updateStats();
+  renderAdminTable();
+  renderLeaderboard();
+  notify('All data cleared.');
+}
+
+function downloadTemplate() {
+  const csv = `EmployeeName,EmployeeCode,BranchCode,CommonAssessment,DepartmentSpecific,Grade
+Rajesh Kumar,EMP-0001,BR-DELHI,88,92,A
+Priya Sharma,EMP-0002,BR-MUMBAI,74,78,B
+Amit Singh,EMP-0003,BR-DELHI,55,60,C`;
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'polyplastics_template.csv';
+  a.click();
+}
+
+function loadSampleData() {
+  const names = ['Rajesh Kumar','Priya Sharma','Amit Singh','Sunita Patel','Vikram Rao',
+    'Kavita Mehta','Sanjay Gupta','Deepa Nair','Ravi Iyer','Anita Desai',
+    'Mohit Verma','Rekha Joshi','Suresh Pillai','Neha Agarwal','Arun Mishra'];
+  const branches = ['BR-DELHI','BR-MUMBAI','BR-CHENNAI','BR-KOLKATA','BR-PUNE'];
+  allData = names.map((name, i) => {
+    const commonAssessment = Math.floor(Math.random() * 50) + 45;
+    const departmentSpecific = Math.floor(Math.random() * 50) + 45;
+    const avgPct = Math.round((commonAssessment + departmentSpecific) / 2);
+    return {
+      EmployeeName: name,
+      EmployeeCode: 'EMP-' + String(i+1).padStart(4,'0'),
+      BranchCode: branches[i % branches.length],
+      CommonAssessment: commonAssessment,
+      DepartmentSpecific: departmentSpecific,
+      Percentage: avgPct,
+      Grade: calcGrade(avgPct)
+    };
+  });
+  document.getElementById('saveBtn').style.display = 'inline-block';
+  document.getElementById('clearBtn').style.display = 'inline-block';
+  updateStats(); renderAdminTable(); renderLeaderboard();
+  notify('✅ Sample data loaded!');
+}
+
+// ══════════════════════════════════════════
+// STATS & TABLE
+// ══════════════════════════════════════════
+function updateStats() {
+  document.getElementById('statTotal').textContent = allData.length;
+  if (allData.length === 0) {
+    document.getElementById('statAvg').textContent = '—';
+    document.getElementById('statTop').textContent = '—';
+    document.getElementById('statBranches').textContent = '0';
+    return;
+  }
+  const avg = Math.round(allData.reduce((s,r) => s + (r.Percentage || 0), 0) / allData.length);
+  document.getElementById('statAvg').textContent = avg + '%';
+  const top = allData.reduce((a,b) => (b.Percentage||0) > (a.Percentage||0) ? b : a);
+  document.getElementById('statTop').textContent = (top.EmployeeName || '').split(' ')[0];
+  const branches = new Set(allData.map(r => r.BranchCode));
+  document.getElementById('statBranches').textContent = branches.size;
+}
+
+function renderAdminTable() {
+  const q = (document.getElementById('adminSearch')?.value || '').toLowerCase();
+  const filtered = allData.filter(r =>
+    (r.EmployeeName||'').toLowerCase().includes(q) ||
+    (r.EmployeeCode||'').toLowerCase().includes(q) ||
+    (r.BranchCode||'').toLowerCase().includes(q)
+  );
+  const tbody = document.getElementById('adminTableBody');
+  document.getElementById('recordCount').textContent = filtered.length + ' record' + (filtered.length !== 1 ? 's' : '');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">📊</div><p>${allData.length === 0 ? 'No data imported yet. Upload a CSV or load sample data.' : 'No records match your search.'}</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((r, i) => `
+    <tr>
+      <td style="color:var(--gray-500)">${i+1}</td>
+      <td style="font-weight:500">${r.EmployeeName || '—'}</td>
+      <td style="font-family:monospace; color:var(--blue-300)">${(r.EmployeeCode||'').replace(/^EMP-?/i,'')}</td>
+      <td>${r.BranchCode}</td>
+      <td style="font-weight:600">${r.CommonAssessment || '—'}</td>
+      <td style="font-weight:600">${r.DepartmentSpecific || '—'}</td>
+      <td style="font-weight:600">${r.Percentage}%</td>
+      <td><span class="grade-badge grade-${r.Grade}">${r.Grade}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ══════════════════════════════════════════
+// 3D LEADERBOARD
+// ══════════════════════════════════════════
+function renderLeaderboard() {
+  const container = document.getElementById('leaderboard3d');
+  if (allData.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">🏆</div><p>Import data to see the leaderboard.</p></div>';
+    return;
+  }
+  const sorted = [...allData].sort((a,b) => (b.Percentage||0) - (a.Percentage||0)).slice(0,3);
+  const medals = ['gold','silver','bronze'];
+  const ranks  = ['🥇','🥈','🥉'];
+  const order  = [1, 0, 2]; // silver, gold, bronze display order
+
+  const items = [sorted[1], sorted[0], sorted[2]].filter(Boolean);
+  const cls   = ['silver','gold','bronze'];
+  const rnk   = [ranks[1], ranks[0], ranks[2]];
+
+  container.innerHTML = items.map((r, i) => {
+    const initials = (r.EmployeeName || 'EM').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    return `
+    <div class="podium-item">
+      <div class="podium-avatar ${cls[i]}">${initials}</div>
+      <div class="podium-name">${(r.EmployeeName||'Employee').split(' ')[0]}</div>
+      <div class="podium-score">${r.Percentage}% · ${r.Grade}</div>
+      <div class="podium-block ${cls[i]}">
+        <span class="podium-rank-icon">${rnk[i]}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// EMPLOYEE RESULT VIEW
+// ══════════════════════════════════════════
+function renderEmployeeResult(r) {
+  const gradeColor = {A:'#6ee7b7',B:'#93c5fd',C:'#fcd34d',D:'#fdba74',F:'#fca5a5'}[r.Grade] || '#fff';
+  const gradeEmoji = {A:'🌟',B:'👍',C:'📈',D:'⚠️',F:'❌'}[r.Grade] || '';
+
+  // Company-wide rank
+  const sorted = [...allData].sort((a,b) => (b.Percentage||0) - (a.Percentage||0));
+  const rank = sorted.findIndex(x => x.EmployeeCode === r.EmployeeCode) + 1;
+
+  // Branch rank
+  const branchData = allData.filter(x => x.BranchCode === r.BranchCode).sort((a,b) => (b.Percentage||0) - (a.Percentage||0));
+  const branchRank = branchData.findIndex(x => x.EmployeeCode === r.EmployeeCode) + 1;
+
+  document.getElementById('empResultContent').innerHTML = `
+    <div class="result-hero">
+      <div class="emp-name">${gradeEmoji} ${r.EmployeeName || 'Employee'}</div>
+      <div class="emp-meta">${r.EmployeeCode} &nbsp;·&nbsp; ${r.BranchCode}</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; margin-top:24px;">
+        <div style="text-align:center; padding:18px; background:rgba(255,255,255,0.04); border-radius:16px; border:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:12px; color:var(--blue-300); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Common Assessment</div>
+          <div style="font-family:'Franklin Gothic Demi',sans-serif; font-size:42px; font-weight:800; color:var(--white); margin-bottom:4px;">${r.CommonAssessment}</div>
+          <div style="font-size:12px; color:var(--gray-500);">out of 100</div>
+        </div>
+        <div style="text-align:center; padding:18px; background:rgba(255,255,255,0.04); border-radius:16px; border:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:12px; color:var(--blue-300); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Department Specific</div>
+          <div style="font-family:'Franklin Gothic Demi',sans-serif; font-size:42px; font-weight:800; color:var(--white); margin-bottom:4px;">${r.DepartmentSpecific}</div>
+          <div style="font-size:12px; color:var(--gray-500);">out of 100</div>
+        </div>
+      </div>
+      <div class="result-scores" style="margin-top:24px;">
+        <div class="score-circle">
+          <div class="score-val">${r.Percentage}%</div>
+          <div class="score-label">Average %</div>
+        </div>
+        <div class="score-circle">
+          <div class="big-grade" style="color:${gradeColor}">${r.Grade}</div>
+          <div class="score-label">Grade</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:24px;">
+      <div class="stat-card" style="text-align:center">
+        <div class="label">Company Rank</div>
+        <div class="value">#${rank}</div>
+        <div class="sub">out of ${allData.length} employees</div>
+      </div>
+      <div class="stat-card" style="text-align:center">
+        <div class="label">Branch Rank</div>
+        <div class="value">#${branchRank}</div>
+        <div class="sub">in ${r.BranchCode}</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><h3>🏆 3D Leaderboard — Top 3 Company Wide</h3></div>
+      <div class="leaderboard-3d" id="empLeaderboard"></div>
+    </div>
+  `;
+  renderEmpLeaderboard();
+}
+
+function renderEmpLeaderboard() {
+  const container = document.getElementById('empLeaderboard');
+  if (!container) return;
+  const sorted = [...allData].sort((a,b) => (b.Percentage||0) - (a.Percentage||0)).slice(0,3);
+  const cls   = ['silver','gold','bronze'];
+  const rnk   = ['🥈','🥇','🥉'];
+  const items = [sorted[1], sorted[0], sorted[2]].filter(Boolean);
+
+  container.innerHTML = items.map((r, i) => {
+    const initials = (r.EmployeeName || 'EM').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    return `
+    <div class="podium-item">
+      <div class="podium-avatar ${cls[i]}">${initials}</div>
+      <div class="podium-name">${(r.EmployeeName||'Employee').split(' ')[0]}</div>
+      <div class="podium-score">${r.Percentage}%</div>
+      <div class="podium-block ${cls[i]}">
+        <span class="podium-rank-icon">${rnk[i]}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// NOTIFICATION
+// ══════════════════════════════════════════
+function notify(msg, isError = false) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.className = 'notif show' + (isError ? ' error' : '');
+  setTimeout(() => el.className = 'notif', 3000);
+}
+
+// ── INIT ──
+if (allData.length > 0) {
+  // Pre-populate stats on first load if data exists
+  document.addEventListener('DOMContentLoaded', () => { updateStats(); });
+}
+</script>
+</body>
+</html>
